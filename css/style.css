@@ -1,0 +1,78 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #020617, #0f172a);
+  color: white;
+}
+
+/* container */
+.container {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+/* title */
+h2 {
+  margin-bottom: 10px;
+}
+
+/* coins */
+#coins {
+  color: gold;
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+/* grid */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  max-width: 400px;
+  margin: auto;
+}
+
+/* buttons */
+button {
+  padding: 20px;
+  border-radius: 15px;
+  background: #1e293b;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+/* hover effect */
+button:hover {
+  transform: scale(1.08);
+  background: #334155;
+}
+
+/* active click */
+button:active {
+  transform: scale(0.95);
+}
+
+/* particles */
+#particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+/* mobile responsive */
+@media (max-width: 400px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Result</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    .trophy {
+      font-size: 80px;
+      animation: pop 1s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); }
+      60% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .result-box {
+      margin-top: 20px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(90deg, #06b6d4, #3b82f6);
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="trophy">🏆</div>
+
+  <div class="result-box">
+    <h2 id="score">Score</h2>
+    <h3 id="coins">Coins</h3>
+    <h3 id="level">Level</h3>
+  </div>
+
+  <button onclick="restart()">🔄 Play Again</button>
+  <button onclick="goHome()">🏠 Home</button>
+
+</div>
+
+<script src="js/result.js"></script>
+
+</body>
+</html>
