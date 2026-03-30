@@ -3,36 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <title>Quiz</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/quiz.css">
 </head>
+
 <body>
 
+<!-- 🌌 Background -->
 <canvas id="particles"></canvas>
 
+<!-- 🎵 BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="assets/sound/bg.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🔊 MUSIC BUTTON -->
+<button id="musicBtn">🔇</button>
+
+<!-- 🔥 QUIZ BOX -->
 <div class="quiz-box">
 
-  <h2 id="title">Quiz</h2>
+  <h2 id="title"></h2>
 
-  <p id="progress">Question</p>
+  <p id="progress"></p>
 
-  <p id="question">Loading...</p>
+  <div class="progress-bar">
+    <div id="progressFill"></div>
+  </div>
+
+  <p id="question"></p>
 
   <div id="answers"></div>
 
   <div class="info">
     <p>⏱ <span id="time">60</span></p>
     <p>Score: <span id="score">0</span></p>
-    <p id="level">Level</p>
+    <p id="level"></p>
   </div>
 
 </div>
 
+<!-- 🔊 SOUND EFFECTS -->
 <audio id="correctSound" src="assets/sound/correct.mp3"></audio>
 <audio id="wrongSound" src="assets/sound/wrong.mp3"></audio>
 
-<!-- ✅ ORDER VERY IMPORTANT -->
+<!-- JS FILES -->
 <script src="js/data.js"></script>
 <script src="js/quiz.js"></script>
+<script src="js/particles.js"></script>
+
+<!-- 🎵 MUSIC CONTROL SCRIPT -->
+<script>
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
+
+let isPlaying = false;
+
+// 👉 First click → music start (browser rule)
+document.body.addEventListener("click", () => {
+  if (!isPlaying) {
+    music.play().catch(() => {});
+    btn.innerText = "🔊";
+    isPlaying = true;
+  }
+}, { once: true });
+
+// 👉 Button toggle
+btn.addEventListener("click", (e) => {
+  e.stopPropagation();
+
+  if (isPlaying) {
+    music.pause();
+    btn.innerText = "🔇";
+  } else {
+    music.play();
+    btn.innerText = "🔊";
+  }
+
+  isPlaying = !isPlaying;
+});
+
+// 👉 optional volume control
+music.volume = 0.4;
+</script>
 
 </body>
 </html>

@@ -1,14 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-  console.log("JS Loaded");
-
   let cat = localStorage.getItem("category") || "math";
-  console.log("Category:", cat);
-
-  if (!window.quizData || !quizData[cat]) {
-    alert("Data not loaded!");
-    return;
-  }
 
   let allQ = quizData[cat];
 
@@ -26,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const timeEl = document.getElementById("time");
   const levelEl = document.getElementById("level");
   const progress = document.getElementById("progress");
+  const progressFill = document.getElementById("progressFill");
 
   title.innerText = cat.toUpperCase() + " QUIZ";
 
@@ -44,10 +37,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let current = allQ[index];
 
-    console.log(current);
-
     question.innerText = current.question;
     progress.innerText = `Question ${index+1}/${allQ.length}`;
+
+    // progress bar
+    let percent = ((index+1)/allQ.length)*100;
+    progressFill.style.width = percent + "%";
 
     answers.innerHTML = "";
 
@@ -60,9 +55,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if(opt === current.answer){
           score++;
           coins += 10;
-          btn.style.background = "green";
+          btn.classList.add("correct");
         } else {
-          btn.style.background = "red";
+          btn.classList.add("wrong");
         }
 
         scoreEl.innerText = score;
@@ -71,7 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(()=>{
           index++;
           loadQ();
-        }, 700);
+        },600);
       };
 
       answers.appendChild(btn);
